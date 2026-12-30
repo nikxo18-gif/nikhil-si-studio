@@ -3,135 +3,217 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nikhil AI Studio</title>
+<title>NIKHIL AI STUDIO</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#090b13;
- color:white;
+ margin:0;background:#080b16;color:white;
  font-family:Arial,sans-serif;
 }
 header{
- padding:22px;
- background:#131725;
- border-bottom:1px solid #292e40;
- text-align:center;
+ padding:22px;text-align:center;
+ background:#121a30;border-bottom:1px solid #293653;
 }
-header h1{color:#a88cff;margin:0}
+header h1{color:#8c9dff;margin:0}
 header p{color:#aaa}
-.container{max-width:900px;margin:35px auto;padding:20px}
+.container{max-width:950px;margin:25px auto;padding:15px}
 .card{
- background:#171c2b;
- padding:25px;
- border-radius:18px;
- border:1px solid #34394e;
- margin-bottom:20px;
+ background:#121a30;padding:22px;
+ border-radius:16px;margin-bottom:20px;
+ border:1px solid #293653;
 }
-h2{color:#c2aaff}
-textarea,input{
- width:100%;
- padding:15px;
- background:#0d1120;
- color:white;
- border:1px solid #45415d;
- border-radius:10px;
- margin:12px 0;
+h2{color:#a9b7ff}
+label{display:block;margin:15px 0 7px;color:#ddd}
+textarea,input,select{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #39476a;background:#080e20;
+ color:white;font-size:15px;
 }
+textarea{height:120px;resize:vertical}
 button{
- background:linear-gradient(90deg,#8157ed,#b47aff);
- color:white;
- border:0;
- padding:14px 22px;
- border-radius:10px;
- font-weight:bold;
- cursor:pointer;
+ padding:13px 18px;border:0;border-radius:9px;
+ background:#697dff;color:white;font-weight:bold;
+ cursor:pointer;margin-top:15px;
 }
+button:hover{background:#8796ff}
+button:disabled{opacity:.5;cursor:not-allowed}
 .grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
- gap:15px;
+ display:grid;grid-template-columns:1fr 1fr;gap:15px;
 }
-.option{
- background:#20263a;
- padding:22px;
- border-radius:14px;
- text-align:center;
-}
-#preview{max-width:100%;margin-top:15px;border-radius:12px}
+#imagePreview{max-width:100%;max-height:250px;margin-top:15px;border-radius:10px;display:none}
+#status{color:#a9b7ff;margin-top:15px}
+video{width:100%;margin-top:15px;border-radius:12px;display:none}
+.small{color:#999;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#777;padding:25px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>👑 NIKHIL AI STUDIO</h1>
-<p>Your Own AI Story & Video Creation Platform</p>
+<h1>✦ NIKHIL AI STUDIO</h1>
+<p>Your Personal AI Video Creation Studio</p>
 </header>
 
 <div class="container">
 
 <div class="card">
-<h2>🎬 Create AI Video</h2>
-<p>Apni story likho aur video ka prompt taiyar karo.</p>
+<h2>🎬 Create Your Video</h2>
 
-<textarea id="story" rows="5"
-placeholder="Describe your AI video scene..."></textarea>
+<label>Video Creation Mode</label>
+<select id="mode">
+<option value="text">Text to Video</option>
+<option value="image">Image to Video</option>
+<option value="character">AI Character Video</option>
+</select>
 
-<button onclick="makePrompt()">Generate Video Prompt</button>
+<label>Describe Your Video</label>
+<textarea id="prompt" placeholder="Example: A lion walking through a futuristic city at night, cinematic lighting..."></textarea>
 
-<textarea id="result" rows="5"
-placeholder="Your video prompt will appear here"></textarea>
+<button onclick="enhancePrompt()">✨ Enhance Prompt</button>
 
-</div>
-
-<div class="card">
-<h2>🖼️ Image to Video</h2>
+<label>Upload Image (for Image to Video)</label>
 <input type="file" id="image" accept="image/*">
-<img id="preview">
-<p>Apne character ki image select karo.</p>
-</div>
+<img id="imagePreview">
 
-<div class="card">
-<h2>✨ Studio Features</h2>
 <div class="grid">
-<div class="option">🎭 Character Creator</div>
-<div class="option">🎙️ Hindi AI Voice</div>
-<div class="option">📱 Reels Maker</div>
-<div class="option">📚 Episode Library</div>
+<div>
+<label>Video Style</label>
+<select id="style">
+<option>3D Animation</option>
+<option>Realistic</option>
+<option>Anime</option>
+<option>Cinematic</option>
+<option>Cartoon</option>
+<option>Fantasy</option>
+</select>
 </div>
+
+<div>
+<label>Duration</label>
+<select id="duration">
+<option value="5">5 Seconds</option>
+<option value="10">10 Seconds</option>
+<option value="15">15 Seconds</option>
+<option value="30">30 Seconds</option>
+</select>
+</div>
+
+<div>
+<label>Language</label>
+<select id="language">
+<option>Hindi</option>
+<option>English</option>
+</select>
+</div>
+
+<div>
+<label>Voice</label>
+<select id="voice">
+<option>Male Voice</option>
+<option>Female Voice</option>
+<option>No Voice</option>
+</select>
+</div>
+</div>
+
+<button id="generate" onclick="generateVideo()">🚀 Generate AI Video</button>
+
+<p id="status">Ready to create your video.</p>
+
+<video id="result" controls></video>
+<a id="download" style="display:none;color:#a9b7ff" download="nikhil-ai-video.mp4">Download Video</a>
+
 </div>
 
 <div class="card">
-<h2>🚀 Video Generation</h2>
-<p>AI video generation API connect hone ke baad yahan se video generate hogi.</p>
-<button onclick="alert('AI video API abhi connect nahi hui hai.')">
-Generate AI Video
-</button>
+<h2>🎭 AI Character Studio</h2>
+<label>Character Name</label>
+<input id="characterName" placeholder="Example: Sheru Bhai">
+
+<label>Character Description</label>
+<textarea id="characterDescription" placeholder="Describe appearance, clothes and personality..."></textarea>
+
+<button onclick="makeCharacterPrompt()">Create Character Prompt</button>
+</div>
+
+<div class="card">
+<h2>📌 My Studio</h2>
+<p>Write your story, select your style, upload an image and prepare your video.</p>
+<p class="small">
+Note: This website interface is ready, but actual video generation requires a connected AI video API and secure backend. No video is generated until that connection is configured.
+</p>
 </div>
 
 </div>
+
+<footer>© 2026 NIKHIL AI STUDIO</footer>
 
 <script>
-function makePrompt(){
- let story=document.getElementById("story").value;
- if(!story.trim()){
- alert("Pehle apni story likho!");
- return;
+const imageInput=document.getElementById("image");
+const preview=document.getElementById("imagePreview");
+
+imageInput.addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){
+  alert("Please select an image.");
+  return;
  }
- document.getElementById("result").value=
- "Create a cinematic 3D animated video: "+story+
- ". Smooth animation, detailed characters, professional lighting, vertical 9:16.";
+ preview.src=URL.createObjectURL(file);
+ preview.style.display="block";
+});
+
+function enhancePrompt(){
+ const prompt=document.getElementById("prompt");
+ if(!prompt.value.trim()){
+  alert("First write your video idea.");
+  return;
+ }
+ prompt.value +=
+ ", highly detailed visuals, smooth natural motion, professional lighting, cinematic composition, consistent characters, high quality animation";
 }
 
-document.getElementById("image").addEventListener("change",function(){
- let file=this.files[0];
- if(file){
- document.getElementById("preview").src=
- URL.createObjectURL(file);
+function makeCharacterPrompt(){
+ const name=document.getElementById("characterName").value.trim();
+ const description=document.getElementById("characterDescription").value.trim();
+
+ if(!name || !description){
+  alert("Enter character name and description.");
+  return;
  }
-});
+
+ document.getElementById("prompt").value =
+ "Create a consistent original character named "+name+
+ ". Character appearance and personality: "+description+
+ ". Show the character in a cinematic animated scene.";
+
+ document.getElementById("mode").value="character";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function generateVideo(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const mode=document.getElementById("mode").value;
+ const imageFile=imageInput.files[0];
+
+ if(!prompt){
+  alert("Please describe your video first.");
+  return;
+ }
+
+ if(mode==="image" && !imageFile){
+  alert("Please upload an image first.");
+  return;
+ }
+
+ document.getElementById("status").textContent =
+ "Video generation API is not connected yet. Connect a video model through a secure backend to generate real videos.";
+
+ alert("Your project details are ready. Actual video generation needs an AI video API connection.");
+}
 </script>
 
 </body>
