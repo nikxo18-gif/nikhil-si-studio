@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikhil AI Studio</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090b13;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;
+ background:#131725;
+ border-bottom:1px solid #292e40;
+ text-align:center;
+}
+header h1{color:#a88cff;margin:0}
+header p{color:#aaa}
+.container{max-width:900px;margin:35px auto;padding:20px}
+.card{
+ background:#171c2b;
+ padding:25px;
+ border-radius:18px;
+ border:1px solid #34394e;
+ margin-bottom:20px;
+}
+h2{color:#c2aaff}
+textarea,input{
+ width:100%;
+ padding:15px;
+ background:#0d1120;
+ color:white;
+ border:1px solid #45415d;
+ border-radius:10px;
+ margin:12px 0;
+}
+button{
+ background:linear-gradient(90deg,#8157ed,#b47aff);
+ color:white;
+ border:0;
+ padding:14px 22px;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:15px;
+}
+.option{
+ background:#20263a;
+ padding:22px;
+ border-radius:14px;
+ text-align:center;
+}
+#preview{max-width:100%;margin-top:15px;border-radius:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>👑 NIKHIL AI STUDIO</h1>
+<p>Your Own AI Story & Video Creation Platform</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🎬 Create AI Video</h2>
+<p>Apni story likho aur video ka prompt taiyar karo.</p>
+
+<textarea id="story" rows="5"
+placeholder="Describe your AI video scene..."></textarea>
+
+<button onclick="makePrompt()">Generate Video Prompt</button>
+
+<textarea id="result" rows="5"
+placeholder="Your video prompt will appear here"></textarea>
+
+</div>
+
+<div class="card">
+<h2>🖼️ Image to Video</h2>
+<input type="file" id="image" accept="image/*">
+<img id="preview">
+<p>Apne character ki image select karo.</p>
+</div>
+
+<div class="card">
+<h2>✨ Studio Features</h2>
+<div class="grid">
+<div class="option">🎭 Character Creator</div>
+<div class="option">🎙️ Hindi AI Voice</div>
+<div class="option">📱 Reels Maker</div>
+<div class="option">📚 Episode Library</div>
+</div>
+</div>
+
+<div class="card">
+<h2>🚀 Video Generation</h2>
+<p>AI video generation API connect hone ke baad yahan se video generate hogi.</p>
+<button onclick="alert('AI video API abhi connect nahi hui hai.')">
+Generate AI Video
+</button>
+</div>
+
+</div>
+
+<script>
+function makePrompt(){
+ let story=document.getElementById("story").value;
+ if(!story.trim()){
+ alert("Pehle apni story likho!");
+ return;
+ }
+ document.getElementById("result").value=
+ "Create a cinematic 3D animated video: "+story+
+ ". Smooth animation, detailed characters, professional lighting, vertical 9:16.";
+}
+
+document.getElementById("image").addEventListener("change",function(){
+ let file=this.files[0];
+ if(file){
+ document.getElementById("preview").src=
+ URL.createObjectURL(file);
+ }
+});
+</script>
+
+</body>
+</html>
